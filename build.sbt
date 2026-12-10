@@ -31,9 +31,8 @@ lazy val root = (project in file("."))
       "-Wvalue-discard",
       "-Wnonunit-statement",
       "-Yexplicit-nulls",
-      "-Wsafe-init",
-      "-Werror"
-    )
+      "-Wsafe-init"
+    ) ++ Option.when(sys.env.contains("CI"))("-Werror")
   )
 
 enablePlugins(JavaAppPackaging)
