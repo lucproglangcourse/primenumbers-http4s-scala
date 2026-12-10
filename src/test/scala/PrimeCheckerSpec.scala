@@ -9,7 +9,7 @@ import org.http4s.implicits.*
 import org.specs2.mutable.Specification
 import org.specs2.matcher.{DataTables, MatchResult}
 
-@nowarn("msg=discarded non-Unit value")
+@nowarn("id=E176") // ignore unused warnings in test code
 class PrimeCheckerSpec extends Specification with DataTables with CatsEffect:
 
   "PrimeChecker method works for values in table" >> (
