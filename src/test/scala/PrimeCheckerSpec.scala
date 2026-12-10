@@ -10,14 +10,14 @@ import org.specs2.matcher.{DataTables, MatchResult}
 
 class PrimeCheckerSpec extends Specification with DataTables with CatsEffect:
 
-  "PrimeChecker method works for values in table" >> (
+  val _ = "PrimeChecker method works for values in table" >> (
     primeTable |> (
       (number, result) =>
         PrimeChecker.isPrime(BigInt(number)) must_== result
     )
   )
 
-  "PrimeChecker service works for values in table" >> (
+  val _ = "PrimeChecker service works for values in table" >> (
     primeTable |> (
       (number, result) =>
         serviceReturnsStatus(number, if result then Status.Ok else Status.NotFound)
@@ -62,7 +62,7 @@ class PrimeCheckerSpec extends Specification with DataTables with CatsEffect:
   private def serviceReturnsStatus(i: Int, s: Status): MatchResult[Status] =
     retPrimeChecker(i).status must beEqualTo(s)
 
-  "PrimeChecker service responds to HEAD / for health checks" >> {
+  val _ = "PrimeChecker service responds to HEAD / for health checks" >> {
     val headRequest = Request[IO](Method.HEAD, uri"/")
     val response = PrimeCheckerApp.app(headRequest).unsafeRunSync()
     response.status must beEqualTo(Status.Ok)
