@@ -2,7 +2,6 @@ package edu.luc.etl.cs433.laufer.primenumbers
 
 import cats.effect.{ExitCode, IO, IOApp}
 import org.http4s.blaze.server.BlazeServerBuilder
-import scala.concurrent.ExecutionContext.global
 
 val DEFAULT_PORT = "8080"
 

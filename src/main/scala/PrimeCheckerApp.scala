@@ -5,7 +5,6 @@ import org.http4s.dsl.io.*
 import org.http4s.{HttpApp, HttpRoutes, MediaType, Method}
 import org.http4s.headers.`Content-Type`
 import org.http4s.implicits.*
-import org.http4s.scalaxml.xmlEncoder
 
 object PrimeCheckerApp:
 
