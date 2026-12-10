@@ -28,10 +28,8 @@ object PrimeCheckerApp:
         </html>
       """).map(_.withContentType(`Content-Type`(MediaType.text.html)))
     case GET -> Root / LongVar(number) =>
-      if PrimeChecker.isPrime(BigInt(number)) then
-        Ok(s"Yay, $number happens to be a prime!")
-      else
-        NotFound(s"Bummer, $number is not a prime.")
+      if PrimeChecker.isPrime(BigInt(number)) then Ok(s"Yay, $number happens to be a prime!")
+      else NotFound(s"Bummer, $number is not a prime.")
 
   val app: HttpApp[IO] = routes.orNotFound
 end PrimeCheckerApp
