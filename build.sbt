@@ -26,10 +26,13 @@ lazy val root = (project in file("."))
       "-deprecation",
       "-feature",
       "-unchecked",
-      "-Wvalue-discard",
       "-language:strictEquality",
+      "-Wunused:all",
+      "-Wvalue-discard",
+      "-Wnonunit-statement",
       "-Yexplicit-nulls",
-      "-Ysafe-init"
+      "-Wsafe-init",
+      "-Werror"
     )
   )
 
