@@ -1,5 +1,6 @@
 package edu.luc.etl.cs433.laufer.primenumbers
 
+import scala.annotation.nowarn
 import cats.effect.IO
 import cats.effect.testing.specs2.CatsEffect
 import cats.effect.unsafe.implicits.global
@@ -8,16 +9,17 @@ import org.http4s.implicits.*
 import org.specs2.mutable.Specification
 import org.specs2.matcher.{DataTables, MatchResult}
 
+@nowarn("msg=discarded non-Unit value")
 class PrimeCheckerSpec extends Specification with DataTables with CatsEffect:
 
-  val _ = "PrimeChecker method works for values in table" >> (
+  "PrimeChecker method works for values in table" >> (
     primeTable |> (
       (number, result) =>
         PrimeChecker.isPrime(BigInt(number)) must_== result
     )
   )
 
-  val _ = "PrimeChecker service works for values in table" >> (
+  "PrimeChecker service works for values in table" >> (
     primeTable |> (
       (number, result) =>
         serviceReturnsStatus(number, if result then Status.Ok else Status.NotFound)
@@ -62,7 +64,7 @@ class PrimeCheckerSpec extends Specification with DataTables with CatsEffect:
   private def serviceReturnsStatus(i: Int, s: Status): MatchResult[Status] =
     retPrimeChecker(i).status must beEqualTo(s)
 
-  val _ = "PrimeChecker service responds to HEAD / for health checks" >> {
+  "PrimeChecker service responds to HEAD / for health checks" >> {
     val headRequest = Request[IO](Method.HEAD, uri"/")
     val response = PrimeCheckerApp.app(headRequest).unsafeRunSync()
     response.status must beEqualTo(Status.Ok)
