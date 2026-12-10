@@ -1,3 +1,5 @@
-addSbtPlugin("com.github.sbt" % "sbt-native-packager" % "1.11.4")
-addSbtPlugin("org.scoverage" %% "sbt-scoverage" % "2.1.0")
+addSbtPlugin("com.github.sbt" % "sbt-native-packager" % "1.13.0")
+addSbtPlugin("org.scoverage" % "sbt-scoverage" % "2.4.4")
 addSbtPlugin("com.eed3si9n" % "sbt-assembly" % "2.3.1")
+addSbtPlugin("org.scalameta" % "sbt-scalafmt" % "2.6.2")
+addSbtPlugin("edu.luc.cs" % "sbt-console-ai" % "0.1.4")

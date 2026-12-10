@@ -11,7 +11,7 @@ lazy val root = (project in file("."))
     organization := "edu.luc.etl",
     name := "primenumbers-http4s-scala",
     version := "0.0.4-SNAPSHOT",
-    scalaVersion := "3.3.8",
+    scalaVersion := "3.9.0",
     libraryDependencies ++= Seq(
       "org.http4s"           %% "http4s-blaze-server"        % Http4sVersion,
       "org.http4s"           %% "http4s-blaze-client"        % Http4sVersion,
